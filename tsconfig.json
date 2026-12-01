@@ -13,7 +13,10 @@
     "allowJs": true,
     "moduleResolution": "node",
     //    Для абсолютного импорта
-    //    "baseUrl": ".",
+    "baseUrl": ".",
+    "paths": {
+      "*": ["./src/*"]
+    },
     "skipLibCheck": true,
     //    esModuleInterop озволяет работать с пакетами, которые используют
     //    common js, как с обычпными пакетами с помощью import (require() moudle.export) = common js,
