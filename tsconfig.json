@@ -15,7 +15,9 @@
     //    Для абсолютного импорта
     "baseUrl": ".",
     "paths": {
-      "*": ["./src/*"]
+      "*": [
+        "./src/*"
+      ]
     },
     "skipLibCheck": true,
     //    esModuleInterop озволяет работать с пакетами, которые используют
@@ -36,5 +38,8 @@
     "compilerOptions": {
       "module": "CommonJS"
     }
-  }
+  },
+  "include": [
+    "./config/jest/setupTests.ts"
+  ]
 }
