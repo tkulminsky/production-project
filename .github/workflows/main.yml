@@ -31,6 +31,15 @@ jobs:
         run: npm run test:unit
       - name: build storybook
         run: npm run storybook:build
+      - name: Fix loki seccomp
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "node_modules/@loki/target-chrome-docker/src/docker-seccomp.json";
+            const data = JSON.parse(fs.readFileSync(file, "utf8"));
+            data.syscalls[0].names.push("statx");
+            fs.writeFileSync(file, JSON.stringify(data, null, 2));
+          '
       - name: screenshot testing
         run: npm run test:ui:ci
 
