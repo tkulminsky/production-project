@@ -37,7 +37,7 @@ jobs:
             const fs = require("fs");
             const file = "node_modules/@loki/target-chrome-docker/src/docker-seccomp.json";
             const data = JSON.parse(fs.readFileSync(file, "utf8"));
-            data.syscalls[0].names.push("statx");
+            data.syscalls.push({ names: ["statx"], action: "SCMP_ACT_ALLOW" });
             fs.writeFileSync(file, JSON.stringify(data, null, 2));
           '
       - name: screenshot testing
